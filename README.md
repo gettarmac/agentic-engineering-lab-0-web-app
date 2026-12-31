@@ -1,5 +1,7 @@
 # Hire counter
 
+> **This is practice code.** It belongs to lab 0 of [Agentic engineering](https://gettarmac.com/agentic-engineering), Tarmac's free course on building software with AI coding tools. The business, the people and the data are made up. You run it, follow one click through it, and explain how it works.
+
 A small tool-hire web app: a screen in the browser, a Node server, and the
 rows kept in JSON files. A counter worker signs in, sees what is out, and
 marks an item returned. That click is the request you will trace.
