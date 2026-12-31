@@ -1,0 +1,31 @@
+[
+  {
+    "id": 1,
+    "item": "Concrete mixer",
+    "customer": "Dunn Landscaping",
+    "dailyRateCents": 6500,
+    "startDate": "2026-03-02",
+    "dueDate": "2026-03-09",
+    "returnedDate": "2026-03-06",
+    "totalCents": 26000,
+    "returnedBy": "Priya"
+  },
+  {
+    "id": 2,
+    "item": "Post hole digger",
+    "customer": "R. Okafor",
+    "dailyRateCents": 4000,
+    "startDate": "2026-03-04",
+    "dueDate": "2026-03-11",
+    "returnedDate": null
+  },
+  {
+    "id": 3,
+    "item": "Floor sander",
+    "customer": "Marsh & Co Builders",
+    "dailyRateCents": 9000,
+    "startDate": "2026-03-05",
+    "dueDate": "2026-03-12",
+    "returnedDate": null
+  }
+]

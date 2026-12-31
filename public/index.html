@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hire counter</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 60rem; }
+      table { border-collapse: collapse; width: 100%; }
+      th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid #ccc; }
+      #message { min-height: 1.5rem; color: #900; }
+    </style>
+  </head>
+  <body>
+    <h1>Hire counter</h1>
+    <p>
+      Signed in as <strong id="who">nobody</strong>.
+      <label>Sign in as
+        <select id="user">
+          <option value="1">Priya (counter)</option>
+          <option value="2">Sam (viewer)</option>
+        </select>
+      </label>
+      <button id="sign-in">Sign in</button>
+    </p>
+    <p id="message"></p>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Item</th><th>Customer</th><th>Out</th><th>Due</th><th>Returned</th><th>Total</th><th></th></tr>
+      </thead>
+      <tbody id="hires"></tbody>
+    </table>
+
+    <script>
+      const money = (cents) => `$${(cents / 100).toFixed(2)}`;
+      const today = () => new Date().toISOString().slice(0, 10);
+
+      async function call(method, path, body) {
+        const res = await fetch(path, {
+          method,
+          headers: { "Content-Type": "application/json" },
+          body: body ? JSON.stringify(body) : undefined,
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+        return data;
+      }
+
+      async function refresh() {
+        const message = document.getElementById("message");
+        message.textContent = "";
+        try {
+          const me = await call("GET", "/session");
+          document.getElementById("who").textContent = me ? `${me.name} (${me.role})` : "nobody";
+          const hires = await call("GET", "/hires");
+          document.getElementById("hires").innerHTML = hires
+            .map(
+              (h) => `<tr>
+                <td>${h.id}</td><td>${h.item}</td><td>${h.customer}</td>
+                <td>${h.startDate}</td><td>${h.dueDate}</td>
+                <td>${h.returnedDate ?? "—"}</td>
+                <td>${h.totalCents == null ? "—" : money(h.totalCents)}</td>
+                <td>${h.returnedDate ? "" : `<button data-id="${h.id}">Mark returned</button>`}</td>
+              </tr>`,
+            )
+            .join("");
+        } catch (error) {
+          message.textContent = error.message;
+        }
+      }
+
+      document.getElementById("sign-in").addEventListener("click", async () => {
+        await call("POST", "/session", { userId: Number(document.getElementById("user").value) });
+        refresh();
+      });
+
+      document.getElementById("hires").addEventListener("click", async (event) => {
+        const id = event.target.dataset.id;
+        if (!id) return;
+        try {
+          await call("POST", `/hires/${id}/returned`, { returnedDate: today() });
+        } catch (error) {
+          document.getElementById("message").textContent = error.message;
+          return;
+        }
+        refresh();
+      });
+
+      refresh();
+    </script>
+  </body>
+</html>
