@@ -6,27 +6,20 @@ A small tool-hire web app: a screen in the browser, a Node server, and the
 rows kept in JSON files. A counter worker signs in, sees what is out, and
 marks an item returned. That click is the request you will trace.
 
-Nothing to install. You need Node 22 or newer.
+You need Node 22 or newer. There are no packages to install.
 
 ```sh
 node server.js        # then open http://localhost:3000
 node --test           # runs the tests in test/
 ```
 
-## What is where
+## Where to start
 
-| Part | File |
-| --- | --- |
-| The screen | `public/index.html` |
-| The router and the response | `server.js` |
-| The handlers, and the checks before a write | `lib/handlers.js` |
-| The rules of the counter | `lib/hire.js` |
-| The session ticket | `lib/session.js` |
-| The reads and the writes | `lib/db.js` |
-| The rows | `data/hires.json`, `data/users.json` |
+`node server.js` starts the app, so `server.js` is the first file to read. The
+screen is in `public/`, the rest of the code in `lib/`, and the made-up hires
+and users in `data/`.
 
-Marking an item returned writes to `data/hires.json`. To put the data back the
-way it came, run `git restore data/`.
+To put the data back the way it came, run `git restore data/`.
 
 The login is pretend. The cookie holds a user id and nothing else, so you can
 switch between Priya (counter staff) and Sam (who can look but not mark
